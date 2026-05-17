@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thirty Days to the Feast of the Sacred Heart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#FAF7F2;--parchment:#F2EDE3;
+  --gold:#8B6914;--gold-light:#C4A24A;--gold-pale:#EDE0C4;
+  --crimson:#7A1C2E;--crimson-light:#A83048;--crimson-pale:#F5E8EB;
+  --purple:#3C2F6B;--purple-light:#6254A8;--purple-pale:#EAE7F5;
+  --teal:#0D5A47;--teal-light:#1E856A;--teal-pale:#E2F0EB;
+  --ink:#1A1410;--ink-mid:#3D3228;--ink-soft:#6B5C4E;--ink-muted:#9E8E7E;
+  --border:#D9CEB8;
+}
+html{font-size:16px;}
+body{background:var(--cream);color:var(--ink);font-family:'Crimson Pro',Georgia,serif;font-weight:300;min-height:100vh;}
+
+.page-header{background:var(--crimson);color:var(--cream);padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 18px,rgba(255,255,255,.03) 18px,rgba(255,255,255,.03) 19px);}
+.header-ornament{font-size:1.4rem;letter-spacing:.3em;opacity:.5;margin-bottom:.5rem;}
+.header-title{font-family:'EB Garamond',serif;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:400;letter-spacing:.04em;line-height:1.2;margin-bottom:.5rem;}
+.header-title em{font-style:italic;opacity:.85;}
+.header-sub{font-size:.85rem;opacity:.7;letter-spacing:.08em;text-transform:uppercase;}
+.header-dates{margin-top:.6rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;opacity:.8;}
+.today-btn{display:inline-block;margin:.75rem auto 0;padding:.4rem 1.2rem;border:1px solid rgba(255,255,255,.3);border-radius:20px;color:rgba(255,255,255,.85);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:transparent;transition:all .2s;font-family:'Crimson Pro',serif;}
+.today-btn:hover{background:rgba(255,255,255,.12);}
+
+.ground-rules{max-width:760px;margin:1.75rem auto;padding:0 1rem;}
+.gr-inner{background:var(--parchment);border:1px solid var(--border);border-radius:4px;padding:1.25rem 1.5rem;}
+.gr-title{font-family:'EB Garamond',serif;font-size:1rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.gr-title::before,.gr-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.gr-list{list-style:none;display:grid;gap:.4rem;}
+.gr-list li{font-size:.95rem;color:var(--ink-mid);line-height:1.65;padding-left:1.2rem;position:relative;}
+.gr-list li::before{content:'·';position:absolute;left:0;color:var(--gold-light);}
+
+/* Daniel Fast Reference Panel */
+.fast-ref{max-width:760px;margin:0 auto 1.5rem;padding:0 1rem;}
+.fast-ref-inner{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.fast-ref-toggle{width:100%;padding:.85rem 1.25rem;background:var(--parchment);border:none;border-bottom:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:'EB Garamond',serif;font-size:1rem;color:var(--ink-mid);text-align:left;}
+.frt-arrow{font-size:.8rem;color:var(--ink-muted);transition:transform .2s;}
+.fast-ref-body{display:none;padding:1.25rem;}
+.fast-ref-body.open{display:block;}
+.fr-section{margin-bottom:1.25rem;}
+.fr-section:last-child{margin-bottom:0;}
+.fr-section h4{font-family:'EB Garamond',serif;font-size:.92rem;font-weight:500;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem;padding-bottom:.3rem;border-bottom:1px solid var(--border);}
+.fast-cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fast-col h5{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem;font-weight:500;}
+.fast-col.allowed h5{color:var(--teal);}
+.fast-col.avoid h5{color:var(--crimson);}
+.fast-col ul{list-style:none;font-size:.9rem;color:var(--ink-mid);line-height:1.7;}
+.fast-col ul li{padding-left:1.1rem;position:relative;}
+.fast-col.allowed ul li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-size:.78rem;top:.05em;}
+.fast-col.avoid ul li::before{content:'✗';position:absolute;left:0;color:var(--crimson);font-size:.78rem;top:.05em;}
+.fr-note{font-size:.9rem;color:var(--ink-mid);font-style:italic;line-height:1.7;padding:.85rem 1rem;background:var(--parchment);border-radius:3px;}
+.fr-note strong{font-style:normal;font-weight:500;color:var(--ink);}
+.fr-note p{margin-bottom:.55rem;}
+.fr-note p:last-child{margin-bottom:0;}
+
+/* Week tabs */
+.week-nav{max-width:760px;margin:0 auto;padding:0 1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1.25rem;}
+.wtab{border:1px solid var(--border);background:var(--parchment);border-radius:3px;padding:.55rem .5rem;cursor:pointer;text-align:center;font-family:'EB Garamond',serif;font-size:.88rem;color:var(--ink-soft);transition:all .2s;line-height:1.3;}
+.wtab:hover{background:var(--cream);}
+.wtab .wt-num{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;opacity:.7;}
+.wtab .wt-disp{display:block;font-style:italic;font-size:.95rem;}
+.wtab.on{color:var(--cream);border-color:transparent;}
+
+/* Week banner */
+.week-banner{max-width:760px;margin:0 auto 1.25rem;padding:0 1rem;}
+.wb-inner{border-radius:4px;padding:1.1rem 1.5rem;border:1px solid transparent;}
+.wb-heading{font-family:'EB Garamond',serif;font-size:1.2rem;font-weight:500;margin-bottom:.5rem;}
+.wb-desc{font-size:.96rem;line-height:1.7;margin-bottom:.6rem;}
+.wb-croiset{font-size:.86rem;font-style:italic;opacity:.8;margin-bottom:.3rem;}
+.wb-fast{font-size:.86rem;opacity:.8;}
+
+/* Day grid */
+.day-grid-wrap{max-width:760px;margin:0 auto 1.25rem;padding:0 1rem;}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px;}
+.dbtn{aspect-ratio:1;border:1px solid var(--border);background:var(--parchment);border-radius:3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all .15s;font-family:'EB Garamond',serif;position:relative;}
+.dbtn:hover{background:var(--cream);}
+.dbtn .dn{font-size:1.1rem;color:var(--ink-mid);line-height:1;}
+.dbtn .dd{font-size:.67rem;color:var(--ink-muted);}
+.dbtn.fri .dn::after{content:'★';font-size:.48rem;vertical-align:super;margin-left:1px;color:var(--crimson);}
+.dbtn.on{color:var(--cream);}
+.dbtn.on .dn,.dbtn.on .dd{color:var(--cream);opacity:.9;}
+.entry-dot{position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--gold-light);}
+
+/* Day card */
+.day-card-wrap{max-width:760px;margin:0 auto 2.5rem;padding:0 1rem;}
+.day-card{background:#fff;border:1px solid var(--border);border-radius:5px;overflow:hidden;}
+.card-header{padding:1rem 1.5rem .85rem;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;}
+.ch-day{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:500;}
+.ch-date{font-size:.9rem;color:var(--ink-muted);}
+.ch-theme{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;margin-left:auto;text-align:right;}
+.sections{padding:0 1.5rem;}
+.sec{padding:.85rem 0;border-bottom:1px solid var(--border);}
+.sec:last-child{border-bottom:none;padding-bottom:1rem;}
+.sec-label{font-size:.71rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-muted);margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem;}
+.sec-label svg{width:13px;height:13px;flex-shrink:0;}
+.sec-body{font-size:.98rem;line-height:1.72;color:var(--ink-mid);}
+
+/* Fast guidance inline box */
+.fast-guide-box{margin-top:.7rem;background:var(--teal-pale);border-left:3px solid var(--teal-light);border-radius:0 3px 3px 0;padding:.8rem 1rem;}
+.fgb-label{font-size:.67rem;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);font-weight:500;margin-bottom:.35rem;}
+.fgb-summary{font-size:.92rem;color:var(--teal);font-weight:400;line-height:1.6;margin-bottom:.4rem;}
+.fgb-detail{font-size:.88rem;color:var(--teal);line-height:1.65;opacity:.9;}
+.fgb-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:.5rem;}
+.fgb-pill{font-size:.78rem;padding:1px 8px;border-radius:20px;background:rgba(13,90,71,.12);color:var(--teal);}
+
+/* Mortification */
+.mort-box{background:var(--purple-pale);border-left:3px solid var(--purple-light);border-radius:0 3px 3px 0;padding:1rem 1.1rem;}
+.mort-target{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--purple-light);font-weight:500;margin-bottom:.4rem;}
+.mort-practice{font-size:.97rem;line-height:1.72;color:var(--purple);}
+.mort-divider{height:1px;background:rgba(98,84,168,.2);margin:.7rem 0;}
+.mort-review-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--purple-light);font-weight:500;margin-bottom:.3rem;}
+.mort-review-text{font-size:.9rem;color:var(--purple);font-style:italic;line-height:1.65;}
+
+/* Journal */
+.journal-wrap{padding:.85rem 0 1rem;}
+.journal-label{font-size:.71rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-muted);margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem;}
+.journal-label svg{width:13px;height:13px;}
+.journal-prompt{font-size:.88rem;color:var(--ink-soft);font-style:italic;line-height:1.6;margin-bottom:.6rem;padding-left:.9rem;border-left:2px solid var(--border);}
+.journal-ta{width:100%;min-height:130px;padding:.8rem .95rem;border:1px solid var(--border);border-radius:4px;font-family:'Crimson Pro',serif;font-size:.97rem;line-height:1.75;color:var(--ink);background:var(--cream);resize:vertical;outline:none;transition:border-color .2s;}
+.journal-ta:focus{border-color:var(--gold-light);background:#fff;}
+.journal-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem;min-height:20px;}
+.save-status{font-size:.78rem;font-style:italic;color:var(--ink-muted);}
+.save-status.saved{color:var(--teal);}
+.clear-btn{font-size:.78rem;color:var(--crimson);background:none;border:none;cursor:pointer;font-family:'Crimson Pro',serif;padding:0;opacity:.65;transition:opacity .2s;}
+.clear-btn:hover{opacity:1;}
+
+/* Pills */
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;padding:.75rem 1.5rem;background:var(--parchment);border-top:1px solid var(--border);}
+.pill{font-size:.74rem;padding:2px 9px;border-radius:20px;font-family:'EB Garamond',serif;}
+
+.page-footer{text-align:center;padding:1.5rem;font-size:.82rem;color:var(--ink-muted);font-style:italic;border-top:1px solid var(--border);max-width:760px;margin:0 auto;}
+
+/* Color themes */
+.theme-w1 .wtab.on,.theme-w1 .dbtn.on{background:var(--purple);border-color:var(--purple);}
+.theme-w1 .wb-inner{background:var(--purple-pale);border-color:rgba(98,84,168,.3);}
+.theme-w1 .wb-heading,.theme-w1 .wb-desc,.theme-w1 .wb-croiset,.theme-w1 .wb-fast{color:var(--purple);}
+.theme-w1 .day-card{border-top:3px solid var(--purple-light);}
+.theme-w1 .ch-theme{color:var(--purple-light);}
+.theme-w2 .wtab.on,.theme-w2 .dbtn.on{background:var(--teal);border-color:var(--teal);}
+.theme-w2 .wb-inner{background:var(--teal-pale);border-color:rgba(30,133,106,.3);}
+.theme-w2 .wb-heading,.theme-w2 .wb-desc,.theme-w2 .wb-croiset,.theme-w2 .wb-fast{color:var(--teal);}
+.theme-w2 .day-card{border-top:3px solid var(--teal-light);}
+.theme-w2 .ch-theme{color:var(--teal-light);}
+.theme-w3 .wtab.on,.theme-w3 .dbtn.on{background:var(--crimson);border-color:var(--crimson);}
+.theme-w3 .wb-inner{background:var(--crimson-pale);border-color:rgba(120,28,46,.25);}
+.theme-w3 .wb-heading,.theme-w3 .wb-desc,.theme-w3 .wb-croiset,.theme-w3 .wb-fast{color:var(--crimson);}
+.theme-w3 .day-card{border-top:3px solid var(--crimson-light);}
+.theme-w3 .ch-theme{color:var(--crimson-light);}
+.theme-w4 .wtab.on,.theme-w4 .dbtn.on{background:var(--gold);border-color:var(--gold);}
+.theme-w4 .wb-inner{background:var(--gold-pale);border-color:rgba(139,105,20,.3);}
+.theme-w4 .wb-heading,.theme-w4 .wb-desc,.theme-w4 .wb-croiset,.theme-w4 .wb-fast{color:var(--gold);}
+.theme-w4 .day-card{border-top:3px solid var(--gold-light);}
+.theme-w4 .ch-theme{color:var(--gold);}
+
+@media(max-width:520px){
+  .week-nav{grid-template-columns:repeat(2,1fr);}
+  .card-header{flex-direction:column;gap:.2rem;}
+  .ch-theme{margin-left:0;text-align:left;}
+  .sections{padding:0 1rem;}
+  .pill-row{padding:.65rem 1rem;}
+  .fast-cols{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-ornament">✦ ✦ ✦</div>
+  <h1 class="header-title">Thirty Days to the<br><em>Feast of the Sacred Heart</em></h1>
+  <div class="header-sub">Fr. Jean Croiset, S.J. &nbsp;·&nbsp; Daniel Fast &nbsp;·&nbsp; Interior Mortification</div>
+  <div class="header-dates">May 13 — June 11, 2026 &nbsp;·&nbsp; Feast: June 12</div>
+  <button class="today-btn" onclick="goToToday()">Go to today</button>
+</header>
+
+<div class="ground-rules">
+  <div class="gr-inner">
+    <div class="gr-title">Daily ground rules</div>
+    <ul class="gr-list">
+      <li>Daniel Fast: fruits, vegetables, whole grains, legumes, nuts, seeds, water only — no meat, dairy, eggs, sweeteners, refined foods, leavened bread, or caffeine.</li>
+      <li>Morning Offering: explicitly direct the day's fast and mortification to the Sacred Heart.</li>
+      <li>Evening review (2–3 min): name one victory and one failure in that day's mortification — briefly, honestly, always ending with an act of trust, never discouragement.</li>
+      <li>Fridays ★: stricter fast — water only until 3 PM; add one decade of reparatory prayer.</li>
+      <li>Croiset reading: 15–20 min daily — pray it, do not merely read it.</li>
+      <li>Journal entries save automatically and persist when you close and reopen this page.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Daniel Fast Reference -->
+<div class="fast-ref">
+  <div class="fast-ref-inner">
+    <button class="fast-ref-toggle" onclick="toggleFastRef(this)">
+      <span>📖 &nbsp; Daniel Fast reference — foods allowed &amp; what partial fasting means</span>
+      <span class="frt-arrow">▼</span>
+    </button>
+    <div class="fast-ref-body" id="fastRefBody">
+
+      <div class="fr-section">
+        <h4>What you can eat on the Daniel Fast</h4>
+        <div class="fast-cols">
+          <div class="fast-col allowed">
+            <h5>Eat freely</h5>
+            <ul>
+              <li>All fruits — fresh, frozen, or dried (no added sugar)</li>
+              <li>All vegetables — raw, steamed, roasted, or boiled</li>
+              <li>Whole grains — brown rice, oats, quinoa, barley, whole wheat</li>
+              <li>Legumes — lentils, beans of all kinds, chickpeas, split peas</li>
+              <li>Nuts and seeds — almonds, walnuts, sunflower seeds, pumpkin seeds</li>
+              <li>Nut butters — peanut, almond (no added sugar or oil)</li>
+              <li>Olive oil and plant-based oils (used sparingly)</li>
+              <li>Tofu and tempeh</li>
+              <li>All herbs and spices</li>
+              <li>Water — as much as you need</li>
+              <li>Unsweetened herbal tea</li>
+            </ul>
+          </div>
+          <div class="fast-col avoid">
+            <h5>Avoid entirely</h5>
+            <ul>
+              <li>All meat, poultry, and seafood</li>
+              <li>All dairy — milk, cheese, butter, yogurt, cream</li>
+              <li>Eggs</li>
+              <li>All sweeteners — sugar, honey, maple syrup, agave, stevia</li>
+              <li>Leavened bread — any bread with yeast or baking powder</li>
+              <li>Refined and processed foods</li>
+              <li>White flour, white rice, white pasta</li>
+              <li>Caffeine — coffee, black tea, green tea, energy drinks</li>
+              <li>Alcohol</li>
+              <li>Deep-fried foods</li>
+              <li>Chocolate</li>
+              <li>Fruit juices with added sugar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="fr-section">
+        <h4>Partial-day fasting — exactly what is allowed</h4>
+        <div class="fr-note">
+          <p><strong>Water only until [time]:</strong> During the fasting window — from when you wake until that time — you drink plain water only. No food, no juice, no herbal tea, nothing else. After the stated time, eat your normal Daniel Fast foods. This is a complete food fast for that window, not simply a lighter eating period.</p>
+          <p><strong>Water and fruit until [time]:</strong> During the window, only plain water and small amounts of whole fresh or frozen fruit (no juice, no dried fruit). Nothing cooked, no grains, no legumes. After the window, resume full Daniel Fast eating.</p>
+          <p><strong>One simple meal:</strong> You eat once in the day — a modest, plain serving of Daniel Fast foods. A bowl of brown rice and lentils, or steamed vegetables with quinoa. No snacking before or after. The word "simple" is deliberate — resist the impulse to make it elaborate.</p>
+          <p><strong>Raw fruits and vegetables only:</strong> All day, nothing cooked. Fresh or frozen fruit, raw vegetables. This removes the comfort of a warm meal while still sustaining the body. It applies throughout the day.</p>
+          <p><strong>Water and plain vegetables only:</strong> The most austere form short of complete fasting. Boiled or steamed vegetables with salt only — no oil, no grain, no fruit, no seasoning beyond salt. Small portions, twice at most.</p>
+          <p><strong>Complete fast (water only, all day):</strong> Water only from waking until sleep, or from midnight if specified. If you feel genuinely unwell or your health requires it, a small amount of plain food is always permitted. Croiset never counsels fasting that harms the body.</p>
+        </div>
+      </div>
+
+      <div class="fr-section">
+        <h4>The spirit of the fast</h4>
+        <div class="fr-note">
+          <p>The Daniel Fast is not a diet — it is a prayer of the body. The hunger you feel during a fasting window is not a problem to solve but an offering to make. When hunger rises, say simply: <em>"This is for You."</em></p>
+          <p>Resist the impulse to compensate with elaborate Daniel Fast recipes. The simplicity is the point. A plain bowl of rice and beans is worth more spiritually than an artful plant-based meal — because the plainness costs the appetite something.</p>
+          <p>Water is not merely permitted — it is the fast's companion. Drink it generously and prayerfully.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<nav class="week-nav" id="wNav"></nav>
+<div class="week-banner" id="wBanner"></div>
+<div class="day-grid-wrap"><div class="day-grid" id="dGrid"></div></div>
+<div class="day-card-wrap"><div class="day-card" id="dCard"></div></div>
+<div class="page-footer">Sacred Heart of Jesus, I trust in You. &nbsp;·&nbsp; ★ Friday fasts &nbsp;·&nbsp; ● days with journal entries</div>
+
+<script>
+const weeks=[
+  {num:1,label:"Week 1",disposition:"The will",dates:"May 13–19",cls:"theme-w1",
+   croisetSection:"Part One (Motives): Chapters I–VI — what the devotion is and why it is just",
+   desc:"Croiset establishes that the will is the seat of love and therefore the primary target of interior mortification. The first week presses on the will in its most obvious expressions: self-preference, resistance to God's arrangements, and the refusal to accept suffering. The Daniel Fast begins here, training the will in small daily surrenders that mirror the larger surrender the Sacred Heart asks.",
+   fastLevel:"Standard Daniel Fast. Eat simply — forgo condiments, second helpings, and the most enjoyable options within permitted foods."},
+  {num:2,label:"Week 2",disposition:"The tongue",dates:"May 20–26",cls:"theme-w2",
+   croisetSection:"Part Two (Means), Chapters I–IV — humility, purity of intention, Eucharistic love",
+   desc:"Croiset treats the tongue as the heart's outlet: uncharitable speech, complaints, self-justification, flattery, and idle words all proceed from an unruly interior. The second week targets speech and silence. What is denied at the mouth in food is mirrored by what is withheld in words.",
+   fastLevel:"Deepen the fast: eat only the plainest permitted foods. Consider fasting from food until noon on non-Friday days."},
+  {num:3,label:"Week 3",disposition:"Senses & imagination",dates:"May 27–June 2",cls:"theme-w3",
+   croisetSection:"Part Two, Chapters V–end, and Part Three opening — senses in prayer, Friday devotion, Holy Hour",
+   desc:"Croiset insists that the senses — especially the eyes and imagination — are the channels through which distraction, vanity, and inordinate attachment enter the soul. Week Three trains custody of the senses as a loving ordering toward the Sacred Heart. The Holy Hour practice begins here.",
+   fastLevel:"More austere: raw fruits and vegetables only, or water-and-one-meal days on two of the seven days. Fast from screens in the morning."},
+  {num:4,label:"Week 4 + Novena",disposition:"Self-love",dates:"June 3–11",cls:"theme-w4",
+   croisetSection:"Part Three — reparation, the twelve promises, Act of Consecration, Croiset's closing meditations",
+   desc:"The most hidden target: the desire for praise and esteem, attachment to spiritual consolations, and the tendency toward discouragement after falls. Croiset calls discouragement itself a form of self-love. The final nine days are a novena of consecration. The fast reaches its most austere form.",
+   fastLevel:"Strictest: water-and-one-meal days for the novena (June 3–11). Complete vigil fast from midnight on June 10."},
+];
+
+const days=[
+  {d:1,w:1,date:"May 13",theme:"What is this devotion?",
+   croiset:"Preface and Part One, Ch. I — the sensible and spiritual object of the devotion; the love that stands behind the Heart.",
+   prayer:"Morning Offering to the Sacred Heart. Litany of the Sacred Heart. Slow reading of Croiset's Preface — treat it as a meditation, not an introduction. Close with a personal act of consecration in your own words.",
+   fast:"Water only until noon; then normal Daniel Fast foods for the rest of the day.",
+   fastGuide:{summary:"Water only until noon, then Daniel Fast foods.",during:"From waking until noon: plain water only — no food, no juice, no tea.",after:"After noon: eat freely within Daniel Fast guidelines. Keep the first meal simple — fruit, or rice and vegetables.",allowed:["Plain water (until noon)","All Daniel Fast foods after noon","Unsweetened herbal tea after noon"]},
+   mortTarget:"The will — accepting God's arrangements",
+   mortPractice:"Choose one thing today that does not go according to your preference — a small frustration, interruption, or disappointment. Do not resist it, work around it, or comment on it. Offer it silently to the Sacred Heart with the words: 'As You will, not as I will.' One instance, consciously chosen, is enough.",
+   mortReview:"Did I resist God's arrangement today, or accept it? Name the specific moment. End with: 'Sacred Heart of Jesus, I trust in You.'",
+   fri:false,startDate:"2026-05-13"},
+  {d:2,w:1,date:"May 14",theme:"Justice of the devotion",
+   croiset:"Part One, Ch. II — why devotion to the Sacred Heart is just and reasonable; the rights of a heart that has loved so much.",
+   prayer:"Act of adoration before a Sacred Heart image or crucifix — five minutes of silent kneeling. Evening: 15 min meditation on Christ's love and men's indifference.",
+   fast:"Standard Daniel Fast all day. Deliberately forgo the single most enjoyable food among your permitted options today.",
+   fastGuide:{summary:"Full Daniel Fast — all permitted foods, but forgo your favorite.",during:"All day: normal Daniel Fast eating.",after:"The mortification today is in the choice, not the timing — eat what is plain and skip what appeals most.",allowed:["All fruits and vegetables","Whole grains, legumes, nuts, seeds","Water and unsweetened herbal tea"]},
+   mortTarget:"The will — refusing self-preference in small choices",
+   mortPractice:"In every choice today where your preference is irrelevant to charity — which seat to take, which task to do first, which route to walk — choose what you would not naturally have chosen. Practice the will stepping aside in small things, without drama or self-congratulation.",
+   mortReview:"Where did self-preference win without a fight? Where did the will yield? Offer both to the Heart of Jesus without prolonged analysis.",
+   fri:false,startDate:"2026-05-14"},
+  {d:3,w:1,date:"May 15",theme:"Usefulness for salvation",
+   croiset:"Part One, Ch. III — how useful this devotion is for both salvation and perfection; Croiset on those who are lukewarm.",
+   prayer:"Rosary (Sorrowful mysteries). Evening: Act of Contrition offered not from fear alone but as a gift of love.",
+   fast:"Water only until 3 PM as an offering in honor of Christ's death. One simple meal in the evening.",
+   fastGuide:{summary:"Water only until 3 PM — then one simple evening meal.",during:"From waking until 3 PM: water only. This hour marks Christ's death on the cross. The fast is a participation in His Passion, not merely a diet restriction.",after:"After 3 PM: one plain, simple Daniel Fast meal. Not a reward — keep it modest. Rice and vegetables, or lentil soup.",allowed:["Plain water until 3 PM","One plain Daniel Fast meal after 3 PM","Unsweetened herbal tea after 3 PM"]},
+   mortTarget:"The will — resisting complaint",
+   mortPractice:"Forbid yourself every complaint today — spoken, written, or interior — about circumstances, weather, other people, or your own condition. When a complaint forms, replace it immediately with a one-sentence act of thanksgiving for that very thing. 'I thank You for this inconvenience, Lord.'",
+   mortReview:"How many complaints were caught before they became words? How many slipped through? No discouragement — brief acknowledgment, then an act of trust.",
+   fri:false,startDate:"2026-05-15"},
+  {d:4,w:1,date:"May 16",theme:"Sweetness of the devotion",
+   croiset:"Part One, Ch. IV — the true sweetness found in devotion to the Sacred Heart; against the error that devotion makes life grim.",
+   prayer:"Croiset's prayer of thanksgiving for divine love. 20 min spiritual reading from any part of Croiset. Evening: one decade of the Rosary before sleep.",
+   fast:"Standard Daniel Fast all day. Replace every beverage except water with water alone. Offer each moment of thirst as a small prayer.",
+   fastGuide:{summary:"Standard Daniel Fast — water as your only drink all day.",during:"All day: normal Daniel Fast foods. No juice, no tea, no flavored water — plain water only. Each time you want something else, let the small want become a prayer.",after:"",allowed:["All Daniel Fast foods","Plain water only — no other beverages today"]},
+   mortTarget:"The will — embracing hidden sacrifice",
+   mortPractice:"Perform one act of self-denial today that no one will notice or know about. It need not be large — forgo an anticipated comfort, choose discomfort when ease is available, give up something you had been looking forward to. The hiddenness is essential: it trains the will to act for God alone, not for the satisfaction of being seen as devout.",
+   mortReview:"Was the hidden sacrifice actually hidden — or did you find a way to let it be known, even subtly? Offer the honest answer.",
+   fri:false,startDate:"2026-05-16"},
+  {d:5,w:1,date:"May 17",theme:"The ingratitude of men",
+   croiset:"Part One, Ch. V — the outrages suffered by the Heart of Christ; Croiset on the ingratitude of those who know and still neglect.",
+   prayer:"Act of Reparation. Lectio Divina on John 19:31-37 — the piercing of the side. Short reparatory prayers offered throughout the day.",
+   fast:"Fruits and vegetables only all day — no grains, no legumes, no nuts. The simplest form of the fast, offered in reparation.",
+   fastGuide:{summary:"Fruits and vegetables only — all day, in reparation.",during:"All day: fresh or frozen fruit and vegetables only. Raw or simply cooked (no oil, no seasoning beyond salt). No grains, no legumes, no nuts today.",after:"This applies throughout the day — it is a sustained reparatory fast, not a partial one.",allowed:["All fresh or frozen fruit","All vegetables — raw, steamed, or boiled (salt only)","Plain water","Unsweetened herbal tea"]},
+   mortTarget:"The will — embracing reproach without retaliation",
+   mortPractice:"If you are criticized, corrected, or spoken of uncharitably today — whether justly or unjustly — make no defense, no internal argument building, no later self-justification. Offer the reproach to the Sacred Heart as a small share in His own dishonor from those He loved.",
+   mortReview:"Did a reproach or correction arise? If so, was interior silence kept, or did the will build its case silently while the mouth stayed closed? Name the difference.",
+   fri:false,startDate:"2026-05-17"},
+  {d:6,w:1,date:"May 18",theme:"The love that surpasses knowledge",
+   croiset:"Part One, Ch. VI — the immensity of Christ's love as revealed above all in the Eucharist; Croiset on the heart's response.",
+   prayer:"Attend Mass or make a fervent spiritual communion. 20 min of Eucharistic adoration or silent prayer before a tabernacle. Evening: the prayer of St. Margaret Mary before sleep.",
+   fast:"Fast from midnight until after your time of prayer or Mass. Then break the fast with simple plant foods.",
+   fastGuide:{summary:"Fast from midnight until after your morning prayer or Mass.",during:"From midnight (or from waking) until you have completed your prayer time or Mass: water only. The body fasts so the soul may be more alert to receive what prayer gives.",after:"After prayer: normal Daniel Fast eating. Keep the first meal quiet and simple — the fast should not end in compensation.",allowed:["Plain water until after prayer","All Daniel Fast foods after prayer","Unsweetened herbal tea after prayer"]},
+   mortTarget:"The will — surrendering one named attachment",
+   mortPractice:"Name before God one specific thing your will clings to — a plan, an outcome, a relationship, a reputation, a fear you are managing. Write it on paper and beneath it write: 'I give this to Your Sacred Heart.' Keep the paper somewhere visible through the remaining weeks. Every time you see it, say the words again.",
+   mortReview:"Did the named attachment return today in the form of anxiety, resentment, or controlling thought? Each return is not a failure — it is a new opportunity to give it again.",
+   fri:false,startDate:"2026-05-18"},
+  {d:7,w:1,date:"May 19",theme:"Week One examination",
+   croiset:"Return to whichever passage of Part One moved you most. Read it slowly again. Write one page on what the week revealed about your will.",
+   prayer:"30 min: Morning Offering, Croiset's Act of Consecration, Rosary (any mysteries). Sit with whatever God has spoken this week.",
+   fast:"One full fast day: water only, or water with small amounts of fresh fruit. Offered as a first-week gift of the will.",
+   fastGuide:{summary:"Full fast day — water only, or water and a little fresh fruit.",during:"From waking: water only (the strictest form), or water plus small amounts of whole fresh fruit if water-only is too demanding for your health. No meals, no cooked food.",after:"If health requires it, a small plain meal in the evening is permitted. Offer whatever level you can sustain.",allowed:["Plain water throughout","Whole fresh fruit in small amounts (if not water-only)","One small plain evening meal if health requires it"]},
+   mortTarget:"The will — weekly review and re-surrender",
+   mortPractice:"Write three ways your will resisted God's arrangements this week. Write three ways it yielded. Read both lists aloud to the Sacred Heart as a prayer — not an accusation of yourself, but a candid account between friends. Renew the surrender of the named attachment from Day 6.",
+   mortReview:"Extended review tonight — ten minutes. End not with regret but with Croiset's own disposition: 'Lord, I give You what I am. Make of it what You will.'",
+   fri:false,startDate:"2026-05-19"},
+
+  {d:8,w:2,date:"May 20",theme:"The tongue — uncharitable speech",
+   croiset:"Part Two, Ch. I — humility and contrition as the foundations of the devotion; Croiset on the tongue as the heart's outlet.",
+   prayer:"Litany of Humility. Evening: examination of speech — count how many words today were unnecessary, unkind, or self-serving.",
+   fast:"Eat only the plainest permitted foods — plain brown rice, steamed vegetables, water. No appealing combinations.",
+   fastGuide:{summary:"Plainest possible Daniel Fast foods — no pleasant combinations.",during:"All day: Daniel Fast foods are permitted, but choose the least interesting option at every turn. Plain rice. Plain steamed vegetables. Nothing elaborate.",after:"The mortification is in the monotony of what you eat, not the timing.",allowed:["Plain whole grains — brown rice, plain oats","Plain boiled or steamed vegetables","Simple legumes without seasoning","Water and unsweetened herbal tea"]},
+   mortTarget:"The tongue — uncharitable speech",
+   mortPractice:"Before every judgment or criticism of another person today — spoken or unspoken — pause and ask: 'Would I say this if the Sacred Heart were visibly present in this room?' If not, say nothing. If a judgment has already formed interiorly, replace it with one sincere prayer for that person before you move on.",
+   mortReview:"How many judgments were caught before they became words? How many escaped into speech or stayed as interior commentary? Name one honestly. Trust.",
+   fri:false,startDate:"2026-05-20"},
+  {d:9,w:2,date:"May 21",theme:"The tongue — self-justification",
+   croiset:"Part Two, Ch. II — purity of intention; Croiset on the difference between speaking for God's glory and speaking for one's own.",
+   prayer:"Morning: renew your intention — offer all speech today explicitly for God's glory, not your own. Evening: examen focused entirely on the motives behind today's words.",
+   fast:"Water only until noon. Eat simply after.",
+   fastGuide:{summary:"Water only until noon — then plain Daniel Fast foods.",during:"From waking until noon: water only.",after:"After noon: plain Daniel Fast foods. Keep the meal simple and quiet.",allowed:["Plain water until noon","Plain Daniel Fast foods after noon","Unsweetened herbal tea after noon"]},
+   mortTarget:"The tongue — self-justification and excuse",
+   mortPractice:"Today, make no excuses — not to others, not to yourself in interior speech. If something went wrong that you contributed to, acknowledge it plainly and stop there. Do not add context, explanation, or softening. Offer the discomfort of being seen as imperfect — by others or by yourself — to the Sacred Heart.",
+   mortReview:"Was self-justification avoided, or did it find a more subtle form — such as explaining your silence, or justifying your refusal to explain? Honest answer. Brief. Trust.",
+   fri:false,startDate:"2026-05-21"},
+  {d:10,w:2,date:"May 22",theme:"The tongue — Eucharistic silence",
+   croiset:"Part Two, Ch. III — the Blessed Sacrament as the school of silence and recollection; Christ's silence during His Passion.",
+   prayer:"Attend Mass or make a fervent spiritual communion. Meditate on Christ's silence before Pilate and the high priest. Evening: prayer of St. Margaret Mary.",
+   fast:"Water only until 3 PM in union with Christ's Passion.",
+   fastGuide:{summary:"Water only until 3 PM — then one simple evening meal.",during:"Until 3 PM: water only. Offer each hour of hunger to the silent Christ.",after:"After 3 PM: one plain, modest Daniel Fast meal. Not a reward for the fast — keep it simple.",allowed:["Plain water until 3 PM","One plain Daniel Fast meal after 3 PM","Unsweetened herbal tea after 3 PM"]},
+   mortTarget:"The tongue — voluntary silence as prayer",
+   mortPractice:"Observe one continuous hour of voluntary silence today — not the absence of people to talk to, but chosen silence when speech would be possible. During this hour, let the silence itself be an offering to the Heart of Christ who was silent before His accusers. Do not fill the silence with a phone, music, or reading.",
+   mortReview:"Was the silence inhabited or merely empty? Did restlessness arise during it? Offer the restlessness too — it reveals what the tongue was covering over.",
+   fri:false,startDate:"2026-05-22"},
+  {d:11,w:2,date:"May 23",theme:"The tongue — complaint and murmuring",
+   croiset:"Part Two, Ch. IV — interior and exterior mortification as inseparable; Croiset on murmuring as a subtle form of unbelief.",
+   prayer:"Morning Offering with the explicit intention of silence and charity in speech. Evening: Croiset on Fr. La Colombière's custody of the tongue.",
+   fast:"Reduce all meal portions by one third. Eat slowly and in interior recollection.",
+   fastGuide:{summary:"Standard Daniel Fast — but reduce every portion by one third.",during:"All day: eat Daniel Fast foods, but consciously serve yourself one third less than you normally would. Eat slowly. Stop before satisfied.",after:"This applies to every meal and any snack throughout the day.",allowed:["All Daniel Fast foods in reduced portions","Water and unsweetened herbal tea"]},
+   mortTarget:"The tongue — murmuring and interior complaint",
+   mortPractice:"Today target not only spoken complaints but murmuring — the half-formed interior grumble about inconveniences, people, the weather, God's timing. It is quieter than a complaint and harder to catch. When one surfaces, replace it with: 'Your Heart knows better than I do.' Do not be discouraged at how often it arises — the frequency is exactly what this week is meant to reveal.",
+   mortReview:"Was murmuring harder to catch than open complaint? Note one instance. Trust.",
+   fri:false,startDate:"2026-05-23"},
+  {d:12,w:2,date:"May 24",theme:"The tongue — flattery and empty words",
+   croiset:"Part Two, Ch. V — perseverance in prayer and interior recollection; Croiset on the speech that dissipates interior life.",
+   prayer:"20 min lectio divina on Psalm 39:1-4 or James 3:1-12. Evening: brief examination of recollection — was your interior life sustained or scattered by today's speech?",
+   fast:"Water only until noon.",
+   fastGuide:{summary:"Water only until noon — then Daniel Fast foods.",during:"From waking until noon: water only.",after:"After noon: normal Daniel Fast eating. Keep the first meal plain.",allowed:["Plain water until noon","All Daniel Fast foods after noon","Unsweetened herbal tea after noon"]},
+   mortTarget:"The tongue — flattery, empty words, and people-pleasing speech",
+   mortPractice:"Today speak only what is true and necessary. Flattery — saying pleasing things you do not sincerely mean, or that serve no purpose beyond managing someone's impression of you — hollows out the interior life quietly. When you find yourself about to speak to impress, please, or manipulate an impression, pause. Say what is true, say less, or say nothing.",
+   mortReview:"How many words today were spoken for the sake of your own reputation rather than charity or truth? One honest count. Trust.",
+   fri:false,startDate:"2026-05-24"},
+  {d:13,w:2,date:"May 25",theme:"Feast of the Visitation — silence and charity",
+   croiset:"Croiset on charity toward the neighbor as the most visible fruit of devotion to the Sacred Heart; Mary's speech at the Visitation as a model.",
+   prayer:"Rosary (Joyful mysteries, meditating especially on the Visitation). Reflection on how Mary's words to Elizabeth were animated entirely by love. Evening: Magnificat prayed slowly, as a personal act of praise.",
+   fast:"Water only until midday — offered in the spirit of Mary's haste to serve.",
+   fastGuide:{summary:"Water only until noon — offered as a readiness to serve.",during:"From waking until noon: water only. Mary went 'with haste' to serve Elizabeth. The morning fast is offered in that spirit of availability.",after:"After noon: normal Daniel Fast eating.",allowed:["Plain water until noon","All Daniel Fast foods after noon","Unsweetened herbal tea after noon"]},
+   mortTarget:"The tongue — words as charity or words as burden",
+   mortPractice:"Today let every word spoken be a conscious act of love — not merely the avoidance of harm, but an active gift. Speak one word of genuine encouragement to someone who needs it. Give one person your full listening attention. Choose deliberate silence at least once when your words would have centered yourself rather than served another.",
+   mortReview:"Was speech today an act of charity, or mostly habit? Name one word spoken in true charity. Name one spoken carelessly. Trust.",
+   fri:false,startDate:"2026-05-25"},
+  {d:14,w:2,date:"May 26",theme:"Conformity of speech to God's will",
+   croiset:"Part Two — Croiset on the conformity of one's will and speech to the Sacred Heart as the soul of the entire devotion.",
+   prayer:"30 min: Morning Offering, Croiset on conformity, Acts of Love. If possible, observe one full hour of silence at some point in the day.",
+   fast:"Raw fruits and vegetables only — nothing cooked today.",
+   fastGuide:{summary:"Raw fruits and vegetables only — nothing cooked, all day.",during:"All day: whole fresh or frozen fruit and raw vegetables only. Nothing heated, nothing processed, no oil, no grains, no legumes today.",after:"This applies throughout the entire day.",allowed:["Whole fresh or frozen fruit","Raw vegetables (with salt if needed)","Plain water","Unsweetened herbal tea"]},
+   mortTarget:"The tongue — recollection and the interior monologue",
+   mortPractice:"Today address the deepest level of the tongue's disorder: the interior monologue — the ceaseless running commentary in the mind that is often unkind, frequently self-referential, and rarely offered to God. When you notice it running, gently bring it before the Sacred Heart: 'Lord, even my thoughts are Yours.' This is not suppression but consecration.",
+   mortReview:"Was the interior monologue noticed today in a way it had not been before? That noticing is itself progress — it cannot be brought to God until it is seen.",
+   fri:false,startDate:"2026-05-26"},
+  {d:15,w:2,date:"May 27",theme:"Midpoint — examination of will and tongue",
+   croiset:"Review Parts One and Two of Croiset. Write a brief, honest account of what the first two weeks have uncovered.",
+   prayer:"45 min: Morning Offering, Act of Consecration, Litany of the Sacred Heart, Examen. Attend Mass if at all possible.",
+   fast:"Water only until the evening meal. Break the fast simply and with gratitude.",
+   fastGuide:{summary:"Water only until the evening meal — then one simple meal.",during:"From waking until evening: water only. No food, no juice, no tea.",after:"One plain Daniel Fast evening meal, eaten slowly and with explicit gratitude.",allowed:["Plain water all day","One simple Daniel Fast evening meal","Unsweetened herbal tea with the evening meal"]},
+   mortTarget:"The will and tongue — midpoint surrender",
+   mortPractice:"Write a letter to the Sacred Heart: one paragraph on what the will has surrendered in the past two weeks, and one paragraph on what the tongue has revealed about the heart's interior. Read it aloud to God — alone, unhurried. You may burn it, keep it, or leave it. The act of writing and reading is the practice.",
+   mortReview:"Extended review tonight — ten minutes. End: 'Sacred Heart of Jesus, I trust in You.'",
+   fri:false,startDate:"2026-05-27"},
+
+  {d:16,w:3,date:"May 28",theme:"Custody of the eyes",
+   croiset:"Part Two, closing chapters — Croiset on the senses as the channels through which disorder enters the soul; Fr. La Colombière's practice of custody.",
+   prayer:"Morning: set the explicit intention of custody of the eyes for the day. Evening: examine whether the eyes were ordered toward God or toward vanity.",
+   fast:"One meal plus small amounts of fruit. Fast from all screens until noon.",
+   fastGuide:{summary:"One meal today, plus small amounts of fruit between meals.",during:"Through the day: water and small amounts of whole fresh fruit only, until your one main meal.",after:"One plain Daniel Fast meal (lunch or dinner). After the meal: water and herbal tea only.",allowed:["Plain water","Whole fresh fruit (small amounts) between meals","One plain Daniel Fast meal","Unsweetened herbal tea"]},
+   mortTarget:"The senses — custody of the eyes",
+   mortPractice:"Practice deliberate custody of the eyes in three specific contexts today: in public or while walking (do not let the eyes rest on what provokes vanity or lust); on screens (pause before clicking, scrolling, or watching); and when looking at yourself (mirrors, cameras, reflections). When the eyes wander without consent, say quietly: 'My eyes were made to see You.'",
+   mortReview:"In which of the three contexts did the eyes go most habitually without consent? Name the pattern. Trust.",
+   fri:false,startDate:"2026-05-28"},
+  {d:17,w:3,date:"May 29",theme:"The Friday devotion — first practice",
+   croiset:"Part Three, Ch. I — the Friday devotion as revealed to St. Margaret Mary; its meaning as a weekly participation in the Passion.",
+   prayer:"Friday practice: Confession if possible, Holy Communion or spiritual communion, one dedicated hour for the Sacred Heart. Read Croiset's meditation for Friday.",
+   fast:"Strict Friday fast: water only until 3 PM, then one plain evening meal.",
+   fastGuide:{summary:"Friday fast — water only until 3 PM, one plain evening meal.",during:"From waking until 3 PM: water only. No exceptions within the fast window.",after:"After 3 PM: one simple, plain Daniel Fast meal. This is a day of reparation — keep the meal modest.",allowed:["Plain water until 3 PM","One plain Daniel Fast evening meal","Unsweetened herbal tea after 3 PM"]},
+   mortTarget:"The senses — sight offered in reparation",
+   mortPractice:"During today's dedicated hour, meditate on the five wounds of Christ one at a time through the lens of the senses: His eyes blindfolded and struck, His ears filled with mockery, His lips offered gall, His hands and feet pierced, His side opened. For each wound, offer one of your own senses in reparation — naming specific ways you have misused it.",
+   mortReview:"Which sense is most disordered in your life? Name it plainly, without drama. Offer it specifically to the Sacred Heart.",
+   fri:true,startDate:"2026-05-29"},
+  {d:18,w:3,date:"May 30",theme:"The Holy Hour — custody of imagination",
+   croiset:"Part Three, Ch. II — the Holy Hour as reparation for the Agony in Gethsemane; Croiset on staying awake with Christ.",
+   prayer:"Formal Holy Hour: begin with adoration, read Mark 14:32-42 slowly, make Acts of Love and Reparation, close with silence. This is the beginning of your Holy Hour practice.",
+   fast:"Water only until after the Holy Hour.",
+   fastGuide:{summary:"Water only until after your Holy Hour — then Daniel Fast foods.",during:"From midnight (or from waking) until your Holy Hour is complete: water only. The fast and the prayer are one offering.",after:"After the Holy Hour: normal Daniel Fast eating. Keep the first meal quiet.",allowed:["Plain water until after Holy Hour","All Daniel Fast foods after the Holy Hour","Unsweetened herbal tea after the Holy Hour"]},
+   mortTarget:"The senses — the imagination",
+   mortPractice:"During the Holy Hour and throughout the day, observe the imagination's restlessness — the fantasies, the replayed conversations, the future scenarios it constructs without being asked. Do not fight them with force or self-recrimination. Gently redirect each one: 'I stay with You in the garden, Lord.' The imagination offered to Christ's suffering in Gethsemane is not wasted — it is transformed.",
+   mortReview:"How many times did imagination carry you away from prayer or recollection today? Each time you noticed and returned was a small victory. Name one.",
+   fri:false,startDate:"2026-05-30"},
+  {d:19,w:3,date:"May 31",theme:"Feast of the Visitation — senses ordered to charity",
+   croiset:"Croiset on the inseparability of contemplation and the active life of charity — the Sacred Heart sends us to serve.",
+   prayer:"Rosary with meditation on the Visitation. Perform one concrete act of charity for another person today — something that costs time or comfort. Evening: Magnificat.",
+   fast:"Water only until midday.",
+   fastGuide:{summary:"Water only until noon — then Daniel Fast foods.",during:"From waking until noon: water only.",after:"After noon: normal Daniel Fast foods.",allowed:["Plain water until noon","All Daniel Fast foods after noon","Unsweetened herbal tea after noon"]},
+   mortTarget:"The senses — hearing in charity",
+   mortPractice:"Practice custody of hearing today: listen fully to every person who speaks to you — without internally planning your response, without letting the mind wander, without impatience at their pace or subject. Attentive hearing is a gift of the senses made in charity. When you notice half-listening, return your full attention without self-reproach.",
+   mortReview:"Did you truly hear one person today — fully, without interior departure? Name the person. That gift is a work of the Sacred Heart.",
+   fri:false,startDate:"2026-05-31"},
+  {d:20,w:3,date:"June 1",theme:"Croiset's meditation method — senses in prayer",
+   croiset:"Part Three — Croiset's formal meditation method: composition of place, consideration, affections, resolutions. The senses serve prayer when brought under grace.",
+   prayer:"30 min formal meditation using Croiset's method: choose a scene from the Passion, compose the place with the senses, consider what is happening, allow affections to rise, close with resolutions. Evening: one decade Rosary.",
+   fast:"One simple plain meal; fast from all pleasant permitted foods today.",
+   fastGuide:{summary:"One simple meal today — plain and modest.",during:"Water only until your one meal. Herbal tea is permitted.",after:"After your meal: water and herbal tea only for the remainder of the day.",allowed:["Plain water","Unsweetened herbal tea","One plain Daniel Fast meal — rice and vegetables, or lentils. Nothing elaborate."]},
+   mortTarget:"The senses — imagination in prayer as consecration, not suppression",
+   mortPractice:"In today's formal meditation, engage the senses deliberately in the composition of place: see the Sacred Heart as Croiset describes it, hear the words Christ speaks, feel the warmth or the pain. This is the Ignatian use of imagination — not fantasy but consecrated attention. The mortification of the imagination is completed not by shutting it down but by directing it fully toward God.",
+   mortReview:"Did the senses serve prayer today or scatter it? Name one moment when they served. Trust.",
+   fri:false,startDate:"2026-06-01"},
+  {d:21,w:3,date:"June 2",theme:"Reparation for sins of the senses",
+   croiset:"Part Three — reparation for the outrages committed against the Sacred Heart, especially in the Eucharist; sins of sight, hearing, and imagination.",
+   prayer:"Act of Reparation. Litany of the Sacred Heart with explicit intention for those who have sinned through their senses. Evening: one short reparatory prayer at each hour.",
+   fast:"Water only until 3 PM in reparation.",
+   fastGuide:{summary:"Water only until 3 PM — reparatory fast.",during:"Until 3 PM: water only. Offer each hour explicitly as reparation for sins of the senses committed by yourself and others.",after:"After 3 PM: one plain, modest Daniel Fast meal.",allowed:["Plain water until 3 PM","One plain Daniel Fast meal after 3 PM","Unsweetened herbal tea after 3 PM"]},
+   mortTarget:"The senses — appetite for stimulation beyond food",
+   mortPractice:"Today extend the mortification of the senses beyond food: notice the appetite for stimulation that runs through ordinary life — the reach for a phone in a quiet moment, the need for background noise, the pull toward any input when silence would serve better. Name three habitual sensory appetites (besides food) that most reliably pull you from recollection. Offer each one by name.",
+   mortReview:"Were the three named and offered? Was one actually surrendered for even part of the day? Brief, honest, trust.",
+   fri:false,startDate:"2026-06-02"},
+  {d:22,w:3,date:"June 3",theme:"First Friday of June — full practice",
+   croiset:"Part Three — the Nine First Fridays and the promise of final perseverance; Croiset transmits Our Lord's words to St. Margaret Mary.",
+   prayer:"First Friday: Confession, Holy Communion with intention of the Nine First Fridays. Holy Hour. Croiset's First Friday meditation.",
+   fast:"Strictest fast of the month so far: water only until after Holy Communion or spiritual communion. One simple evening meal.",
+   fastGuide:{summary:"Water only until after communion — then one plain evening meal.",during:"From midnight until after your Holy Communion or spiritual communion: water only. This is the strictest fast of the month so far — offer it in union with the Nine First Fridays.",after:"One plain, simple Daniel Fast evening meal. A day of reparation ends simply.",allowed:["Plain water until after communion","One plain Daniel Fast evening meal","Unsweetened herbal tea after communion"]},
+   mortTarget:"The senses — wakefulness in aridity",
+   mortPractice:"During the Holy Hour, resist every interior movement toward comfort: the desire to shift position, to end a few minutes early, to replace silent resting with busy vocal prayers. Simply stay. The mortification of the senses reaches its clearest expression in the willingness to remain present with Christ in aridity, without the reward of consolation.",
+   mortReview:"Did you remain for the full Holy Hour? The staying is the practice — not the sweetness of the staying. Trust.",
+   fri:true,startDate:"2026-06-03"},
+  {d:23,w:3,date:"June 4",theme:"Love of neighbor through ordered senses",
+   croiset:"Part Three — charity toward the neighbor as the most concrete and verifiable proof of devotion to the Sacred Heart.",
+   prayer:"Meditation on 1 Corinthians 13 or John 13:34-35. Evening: honest examination of today's charity — was it genuine or performed?",
+   fast:"Standard Daniel Fast. Share your fast — prepare simple food for someone else today.",
+   fastGuide:{summary:"Standard Daniel Fast — and prepare food for someone else.",during:"All day: normal Daniel Fast eating.",after:"The additional practice today is preparing and giving simple food to another person — a concrete act of charity within the fast.",allowed:["All Daniel Fast foods","Water and unsweetened herbal tea"]},
+   mortTarget:"The senses — seeing Christ in the neighbor",
+   mortPractice:"Today, practice seeing the Sacred Heart in every person you encounter — not as a pious formula but as a deliberate act of the eyes and imagination. Before each significant conversation or encounter, pause briefly and say interiorly: 'I see the Heart of Jesus in this person.' Notice concretely whether this changes the quality of your listening and your patience.",
+   mortReview:"Did seeing Christ in one specific person change the quality of the encounter? Name the person and the difference. Trust.",
+   fri:false,startDate:"2026-06-04"},
+
+  {d:24,w:4,date:"June 5",theme:"Novena Day 1 — desire for praise",
+   croiset:"Part Three — begin the final novena. Re-read Croiset's Preface with nine days remaining. Croiset on the twelve promises.",
+   prayer:"Begin novena: Morning Offering, Croiset's Act of Consecration prayer, Litany of the Sacred Heart. Evening: examination specifically of love — not just faults.",
+   fast:"Novena fast: water and one simple meal.",
+   fastGuide:{summary:"Water and one simple meal — novena fast level.",during:"Water only until your one meal. No snacking, no fruit between meals.",after:"After the meal: water and herbal tea only.",allowed:["Plain water","One plain Daniel Fast meal","Unsweetened herbal tea"]},
+   mortTarget:"Self-love — the desire for praise and esteem",
+   mortPractice:"Today notice every moment when you want to be seen, appreciated, or praised — especially for spiritual practices. Do not perform any act of piety or charity in a way that makes it visible to others unless genuine charity requires it. When you are praised for something, receive it briefly and move on without dwelling in it or replaying it.",
+   mortReview:"How many times did the desire for esteem or notice arise today? Identify the most subtle instance — the one that almost escaped detection. Brief, honest, trust.",
+   fri:false,startDate:"2026-06-05"},
+  {d:25,w:4,date:"June 6",theme:"Novena Day 2 — attachment to consolations",
+   croiset:"Part Three — Croiset on adoration as the soul's first debt; Fr. La Colombière on the danger of seeking consolations in prayer.",
+   prayer:"Novena Day 2: 20 min of silent adoration before a crucifix or Sacred Heart image. Read one of Croiset's formal meditations. Rosary (Glorious mysteries).",
+   fast:"Water and fruit only until the evening meal.",
+   fastGuide:{summary:"Water and fruit only until evening — then one simple meal.",during:"From waking until evening: water and small amounts of whole fresh fruit only. Nothing cooked, no grains, no legumes.",after:"One simple plain Daniel Fast evening meal.",allowed:["Plain water all day","Whole fresh fruit (small amounts)","One plain Daniel Fast evening meal","Unsweetened herbal tea"]},
+   mortTarget:"Self-love — attachment to spiritual consolations",
+   mortPractice:"Today, pray without seeking to feel anything in particular. If consolations come — warmth, peace, tears, a sense of God's presence — receive them as a gift and do not grasp at them or try to sustain them. If aridity comes, do not conclude that prayer is failing or that you are abandoned. Croiset's principle: the soul that seeks its own sweetness in prayer is still, at bottom, seeking itself. Offer both consolation and aridity with equal peace.",
+   mortReview:"Was prayer offered freely today, or was there an undercurrent of seeking a particular feeling or experience? Name it without shame. Trust.",
+   fri:false,startDate:"2026-06-06"},
+  {d:26,w:4,date:"June 7",theme:"Novena Day 3 — discouragement after falls",
+   croiset:"Part Three — Croiset on true contrition versus the discouragement of self-love; the sorrow of love is not the same as despair.",
+   prayer:"Novena Day 3: Sacrament of Confession if possible. Act of Perfect Contrition. Litany. Evening: Croiset's meditation on the mercy of the Sacred Heart.",
+   fast:"Water and plain boiled vegetables only — two small meals maximum.",
+   fastGuide:{summary:"Water and plain boiled vegetables only — two small servings.",during:"All day: plain boiled or steamed vegetables with salt only. No fruit, no grains, no legumes, no oil or seasoning beyond salt. Two small portions maximum.",after:"This applies throughout the day.",allowed:["Plain boiled or steamed vegetables (salt only)","Plain water","Unsweetened herbal tea"]},
+   mortTarget:"Self-love — discouragement as hidden pride",
+   mortPractice:"Croiset is unambiguous: discouragement after a fall is not humility — it is a form of self-love that cares more about our image of ourselves as fervent souls than about God's mercy. Today, when you fail in any practice — fasting, mortification, prayer, charity — make a brief act of contrition (thirty seconds, no more) and return immediately to peace and ordinary action. The return to peace is the practice. Prolonged distress about your failures is a second fall.",
+   mortReview:"Did a fall occur today? If so: was there discouragement, or was the thirty-second contrition and return to peace method used? Name the difference. End always: 'Sacred Heart of Jesus, I trust in You.'",
+   fri:false,startDate:"2026-06-07"},
+  {d:27,w:4,date:"June 8",theme:"Novena Day 4 — thanksgiving",
+   croiset:"Croiset on gratitude as inseparable from the devotion — the soul gives thanks knowing that Christ loved it foreseeing all its future sins.",
+   prayer:"Novena Day 4: Eucharistic thanksgiving prayer. Write a list of ten specific graces received during this month and pray slowly over each one. Evening: Magnificat as a personal act of praise.",
+   fast:"Standard Daniel Fast — eat with deliberate, named gratitude at every meal.",
+   fastGuide:{summary:"Standard Daniel Fast — but pause and name a grace before each meal.",during:"All day: normal Daniel Fast eating. Before each meal and before each glass of water, pause briefly and name one thing you are grateful for. The fast today is in the attention, not the restriction.",after:"",allowed:["All Daniel Fast foods","Water and unsweetened herbal tea","The practice: one named grace before each meal"]},
+   mortTarget:"Self-love — taking credit for spiritual progress",
+   mortPractice:"Today, attribute every good thing explicitly to the Sacred Heart's action in you — every act of charity, every moment of recollection, every instance of the will yielding. When you notice satisfaction in your own virtue or progress, say: 'This too is Your gift, not mine.' This is not false modesty — it is theological precision. The good in you is His work.",
+   mortReview:"Where did credit-taking appear today — in speech to others, in interior self-satisfaction, or in both? Name one instance. Trust.",
+   fri:false,startDate:"2026-06-08"},
+  {d:28,w:4,date:"June 9",theme:"Novena Day 5 — the hidden face of self-love",
+   croiset:"Croiset on intercession and the promises: peace in families, zeal for souls, final perseverance at the hour of death.",
+   prayer:"Novena Day 5: Intercessory Rosary — one mystery for your family, one for sinners, one for the conversion of your country, one for the Church. Evening: one Hour of Reparation.",
+   fast:"One meal at midday only — water before and after.",
+   fastGuide:{summary:"One meal at midday — water only before and after.",during:"From waking until the midday meal: water only.",after:"After the midday meal: water and unsweetened herbal tea only for the rest of the day.",allowed:["Plain water","One plain Daniel Fast midday meal","Unsweetened herbal tea after the meal"]},
+   mortTarget:"Self-love — managing others' perception of your spiritual life",
+   mortPractice:"Today, perform every element of the day's plan — fasting, prayer, novena, mortification — without making any reference to it in conversation, not even indirectly. Do not mention the fast, the novena, the Sacred Heart preparation, or any practice you are keeping. Croiset observes that the need to signal one's spiritual seriousness to others is a refined and largely invisible form of self-love that quietly evacuates the practice of its merit before God.",
+   mortReview:"Was there any moment of spiritual signaling today — a mention, an implication, a meaningful silence that communicated your fasting? If so, name it briefly. Trust.",
+   fri:false,startDate:"2026-06-09"},
+  {d:29,w:4,date:"June 10",theme:"Novena Day 6 — vigil of consecration",
+   croiset:"Croiset's Act of Consecration and the twelve promises of the Sacred Heart. Read the Act line by line, very slowly, as if for the first time.",
+   prayer:"Novena Day 6: Read Croiset's Consecration prayer line by line as a meditation. Write your personal consecration text for tomorrow. Evening: Holy Hour of watchful prayer — stay awake.",
+   fast:"Complete fast from midnight tonight — water only. The body empties so the Heart of Jesus may fill.",
+   fastGuide:{summary:"Complete fast begins at midnight — water only from here.",during:"From midnight tonight: water only. This fast continues through June 11 and breaks at the Feast on June 12. Each hour of hunger is an offering in preparation for the consecration.",after:"This fast does not end until the Feast of the Sacred Heart (June 12).",allowed:["Plain water only — from midnight forward"]},
+   mortTarget:"Self-love — holding something back in the consecration",
+   mortPractice:"As you prepare your personal consecration text tonight, examine your interior honestly: is there something you are not offering? A relationship you are keeping for yourself, a plan you have not surrendered, a fear you are still managing on your own, a part of the future you have not placed in His hands? Name it. Write it. Bring it explicitly to the Sacred Heart in tonight's Holy Hour. The consecration is only total when it is total.",
+   mortReview:"Extended review tonight — fifteen minutes. Write the one thing you most held back this month. Then offer it. End: 'Sacred Heart of Jesus, I trust in You completely.'",
+   fri:false,startDate:"2026-06-10"},
+  {d:30,w:4,date:"June 11",theme:"Vigil — total consecration",
+   croiset:"Croiset's full Act of Consecration. The Twelve Promises of the Sacred Heart to St. Margaret Mary. Croiset's final meditation on the love of the Sacred Heart for the individual soul.",
+   prayer:"Morning: Full Holy Hour. Confession. Formal Act of Consecration — use Croiset's text, your personal text prepared yesterday, or both. Evening: Vigil prayer before the Feast. Close the day with the Te Deum.",
+   fast:"Complete vigil fast continues from midnight — water only until the Feast on June 12.",
+   fastGuide:{summary:"Vigil fast continues — water only, through the day.",during:"All day: water only. The fast that began at midnight continues. Each hour is a vigil offering.",after:"This fast breaks at the Feast of the Sacred Heart on June 12. The first food after midnight is the first fruits of the Feast.",allowed:["Plain water only"]},
+   mortTarget:"Self-love — the final and complete surrender",
+   mortPractice:"Today's mortification is the consecration itself — the complete and unreserved gift of the will, the tongue, the senses, and the deepest movements of self-love to the Sacred Heart of Jesus. Croiset writes that the soul who has practiced these four dispositions for thirty days is ready not for perfection but for a deeper beginning. The Feast is not an ending — it is an opening.",
+   mortReview:"This evening's review is a prayer, not an examination. Speak directly to the Sacred Heart about what the month has revealed, what was surrendered, what remains, and what you carry into the Feast. End as always, and for the last time in this preparation: 'Sacred Heart of Jesus, I trust in You.'",
+   fri:false,startDate:"2026-06-11"},
+];
+
+let aWeek=0, aDay=0, saveTimer=null;
+
+// Storage helpers
+function jKey(n){return 'shj_d'+n;}
+function loadJ(n){try{return localStorage.getItem(jKey(n))||'';}catch(e){return '';}}
+function saveJ(n,t){try{t.trim()?localStorage.setItem(jKey(n),t):localStorage.removeItem(jKey(n));}catch(e){}}
+function hasJ(n){try{const v=localStorage.getItem(jKey(n));return !!(v&&v.trim());}catch(e){return false;}}
+
+function toggleFastRef(btn){
+  const b=document.getElementById('fastRefBody');
+  const open=b.classList.toggle('open');
+  btn.querySelector('.frt-arrow').textContent=open?'▲':'▼';
+}
+
+function todayStr(){
+  const t=new Date();
+  const y=t.getFullYear();
+  const m=String(t.getMonth()+1).padStart(2,'0');
+  const day=String(t.getDate()).padStart(2,'0');
+  return y+'-'+m+'-'+day;
+}
+
+function goToToday(){
+  const ts=todayStr();
+  let found=-1,closest=-1,minDiff=Infinity;
+  days.forEach((d,i)=>{
+    if(d.startDate===ts) found=i;
+    // numeric diff on YYYYMMDD strings works correctly for finding closest
+    const diff=Math.abs(parseInt(ts.replace(/-/g,''))-parseInt(d.startDate.replace(/-/g,'')));
+    if(diff<minDiff){minDiff=diff;closest=i;}
+  });
+  selDay(found>=0?found:closest);
+  setTimeout(()=>document.getElementById('wNav').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function selWeek(i){aWeek=i;aDay=days.findIndex(d=>d.w===i+1);render();}
+function selDay(i){
+  aDay=i;aWeek=days[i].w-1;render();
+  setTimeout(()=>document.getElementById('dCard').scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+}
+
+function onJournalInput(n){
+  const ta=document.getElementById('jta_'+n);
+  const st=document.getElementById('jst_'+n);
+  if(st){st.textContent='';st.className='save-status';}
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    saveJ(n,ta.value);
+    renderDots();
+    if(st){st.textContent='Saved ✓';st.className='save-status saved';}
+    // refresh clear button
+    const cb=document.getElementById('jcb_'+n);
+    if(cb) cb.style.display=ta.value.trim()?'inline':'none';
+  },700);
+}
+
+function clearJournal(n){
+  if(!confirm('Clear this day\'s journal entry?')) return;
+  saveJ(n,'');
+  const ta=document.getElementById('jta_'+n);
+  if(ta) ta.value='';
+  const st=document.getElementById('jst_'+n);
+  if(st){st.textContent='Cleared';st.className='save-status';}
+  const cb=document.getElementById('jcb_'+n);
+  if(cb) cb.style.display='none';
+  renderDots();
+}
+
+function renderDots(){
+  document.querySelectorAll('.dbtn[data-d]').forEach(b=>{
+    const n=parseInt(b.dataset.d);
+    const dot=b.querySelector('.entry-dot');
+    if(hasJ(n)){if(!dot){const s=document.createElement('span');s.className='entry-dot';b.appendChild(s);}}
+    else{if(dot)dot.remove();}
+  });
+}
+
+function fastBox(fg){
+  if(!fg) return '';
+  let h=`<div class="fast-guide-box"><div class="fgb-label">What this means today</div>`;
+  h+=`<div class="fgb-summary">${fg.summary}</div>`;
+  if(fg.during) h+=`<div class="fgb-detail"><strong>During the fast:</strong> ${fg.during}</div>`;
+  if(fg.after) h+=`<div class="fgb-detail" style="margin-top:.3rem;"><strong>After:</strong> ${fg.after}</div>`;
+  if(fg.allowed&&fg.allowed.length){
+    h+=`<div class="fgb-pills">`;
+    fg.allowed.forEach(a=>h+=`<span class="fgb-pill">${a}</span>`);
+    h+=`</div>`;
+  }
+  h+=`</div>`;return h;
+}
+
+function render(){
+  const w=weeks[aWeek];
+  document.body.className=w.cls;
+
+  // tabs
+  document.getElementById('wNav').innerHTML=weeks.map((wk,i)=>
+    `<button class="wtab${aWeek===i?' on':''}" onclick="selWeek(${i})">
+      <span class="wt-num">${wk.label}</span>
+      <span class="wt-disp">${wk.disposition}</span>
+    </button>`).join('');
+
+  // banner
+  document.getElementById('wBanner').innerHTML=`<div class="wb-inner">
+    <div class="wb-heading">${w.label} · ${w.dates} · ${w.disposition}</div>
+    <div class="wb-desc">${w.desc}</div>
+    <div class="wb-croiset">Croiset: ${w.croisetSection}</div>
+    <div class="wb-fast">Fast this week: ${w.fastLevel}</div>
+  </div>`;
+
+  // day grid
+  const wd=days.filter(d=>d.w===aWeek+1);
+  document.getElementById('dGrid').innerHTML=wd.map(d=>{
+    const i=days.indexOf(d);
+    const mo=d.date.replace('May ','').replace('June ','');
+    return `<button class="dbtn${d.fri?' fri':''}${aDay===i?' on':''}" data-d="${d.d}" onclick="selDay(${i})">
+      <span class="dn">${d.d}</span><span class="dd">${mo}</span>
+      ${hasJ(d.d)?'<span class="entry-dot"></span>':''}
+    </button>`;
+  }).join('');
+
+  // card
+  const d=days[aDay];
+  const saved=loadJ(d.d);
+  document.getElementById('dCard').innerHTML=`
+    <div class="card-header">
+      <span class="ch-day">Day ${d.d}</span>
+      <span class="ch-date">${d.date}</span>
+      <span class="ch-theme">${d.theme}</span>
+    </div>
+    <div class="sections">
+      <div class="sec">
+        <div class="sec-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.25V19.25M12 6.25C10.83 5.48 9.25 5 7.5 5 5.75 5 4.17 5.48 3 6.25V19.25C4.17 18.48 5.75 18 7.5 18c1.75 0 3.33.48 4.5 1.25M12 6.25C13.17 5.48 14.75 5 16.5 5c1.75 0 3.33.48 4.5 1.25V19.25C19.83 18.48 18.25 18 16.5 18c-1.75 0-3.33.48-4.5 1.25"/></svg>
+          Croiset reading
+        </div>
+        <div class="sec-body">${d.croiset}</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          Prayer
+        </div>
+        <div class="sec-body">${d.prayer}</div>
+      </div>
+      <div class="sec">
+        <div class="sec-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h18M3 6h18M3 14h12M3 18h8"/></svg>
+          Daniel Fast
+        </div>
+        <div class="sec-body">${d.fast}</div>
+        ${fastBox(d.fastGuide)}
+      </div>
+      <div class="sec">
+        <div class="sec-label" style="color:var(--purple-light);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
+          Interior mortification — ${d.mortTarget}
+        </div>
+        <div class="mort-box">
+          <div class="mort-target">Practice</div>
+          <div class="mort-practice">${d.mortPractice}</div>
+          <div class="mort-divider"></div>
+          <div class="mort-review-label">Evening review</div>
+          <div class="mort-review-text">${d.mortReview}</div>
+        </div>
+      </div>
+      <div class="sec journal-wrap" style="border-bottom:none;">
+        <div class="journal-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          Evening journal
+        </div>
+        <div class="journal-prompt">${d.mortReview}</div>
+        <textarea class="journal-ta" id="jta_${d.d}" placeholder="Write your reflection here… entries save automatically and will be here when you return." oninput="onJournalInput(${d.d})">${saved}</textarea>
+        <div class="journal-footer">
+          <span class="save-status" id="jst_${d.d}"></span>
+          <button class="clear-btn" id="jcb_${d.d}" onclick="clearJournal(${d.d})" style="display:${saved?'inline':'none'}">Clear entry</button>
+        </div>
+      </div>
+    </div>
+    <div class="pill-row">
+      <span class="pill" style="background:var(--parchment);color:var(--ink-soft);border:1px solid var(--border);">${weeks[d.w-1].label}: ${weeks[d.w-1].disposition}</span>
+      ${d.fri?`<span class="pill" style="background:var(--crimson-pale);color:var(--crimson);border:1px solid rgba(120,28,46,.2);">★ Friday fast</span>`:''}
+    </div>`;
+}
+
+window.addEventListener('load', goToToday);
+</script>
+</body>
+</html>
